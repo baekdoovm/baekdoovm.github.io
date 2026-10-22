@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이름 궁합 테스트 💕</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffb6d9, #c8b6ff);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            padding: 30px 25px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 30px #0002;
+        }
+
+        h1 {
+            color: #ff4f91;
+        }
+
+        .description {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid #f0d8e5;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #ff72a7;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #ff5c9a;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f03e83;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px 10px;
+            border-radius: 16px;
+            background: #fff0f6;
+        }
+
+        .heart {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        #names {
+            font-size: 17px;
+            color: #555;
+            overflow-wrap: anywhere;
+        }
+
+        #percentage {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff4f91;
+            margin: 15px 0;
+        }
+
+        #message {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .bar {
+            height: 12px;
+            background: #f5dce7;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        #barFill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff82b2, #ff3e88);
+            border-radius: 20px;
+            transition: width 0.7s;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>💕 이름 궁합 테스트</h1>
+
+        <p class="description">
+            두 사람의 이름으로 궁합을 확인해 보세요!
+        </p>
+
+        <input
+            type="text"
+            id="name1"
+            placeholder="첫 번째 이름"
+            maxlength="30"
+        >
+
+        <input
+            type="text"
+            id="name2"
+            placeholder="두 번째 이름"
+            maxlength="30"
+        >
+
+        <button onclick="calculate()">
+            궁합 확인하기 💗
+        </button>
+
+        <div id="result">
+            <div class="heart">💖</div>
+            <div id="names"></div>
+            <div id="percentage">0%</div>
+
+            <div class="bar">
+                <div id="barFill"></div>
+            </div>
+
+            <p id="message"></p>
+        </div>
+
+        <p class="footer">
+            ※ 재미로 보는 이름 궁합입니다.
+        </p>
+    </div>
+
+    <script>
+        function calculate() {
+            let name1 = document.getElementById("name1").value.trim();
+            let name2 = document.getElementById("name2").value.trim();
+
+            if (name1 === "" || name2 === "") {
+                alert("두 사람의 이름을 모두 입력해 주세요!");
+                return;
+            }
+
+            let score;
+
+            // b가 하나라도 있으면 무조건 1%
+            if (
+                name1.toLowerCase().includes("b") ||
+                name2.toLowerCase().includes("b")
+            ) {
+                score = 1;
+            }
+
+            // b가 없고 a가 하나라도 있으면 99~100%
+            else if (
+                name1.toLowerCase().includes("a") ||
+                name2.toLowerCase().includes("a")
+            ) {
+                score = Math.floor(Math.random() * 2) + 99;
+            }
+
+            // a와 b가 모두 없으면 1~100% 랜덤
+            else {
+                score = Math.floor(Math.random() * 100) + 1;
+            }
+
+            document.getElementById("names").textContent =
+                name1 + " ❤️ " + name2;
+
+            document.getElementById("percentage").textContent =
+                score + "%";
+
+            let message;
+
+            if (score === 1) {
+                message = "앗... 두 사람의 궁합이 낮게 나왔어요 😂";
+            } else if (score >= 99) {
+                message = "천생연분! 완벽에 가까운 궁합이에요! 💘";
+            } else if (score >= 80) {
+                message = "환상의 조합! 정말 잘 어울려요! 💕";
+            } else if (score >= 60) {
+                message = "좋은 궁합이에요! 😊";
+            } else if (score >= 40) {
+                message = "평범한 궁합이에요! 😎";
+            } else {
+                message = "조금 독특한 조합이네요! 🤣";
+            }
+
+            document.getElementById("message").textContent = message;
+
+            document.getElementById("result").style.display = "block";
+
+            document.getElementById("barFill").style.width =
+                score + "%";
+        }
+    </script>
+</body>
+</html>
