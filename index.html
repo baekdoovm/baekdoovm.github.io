@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 baekdoo SMP</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b100e;
+  --panel: #141d18;
+  --line: #29382f;
+  --text: #edf5ef;
+  --muted: #9eafa3;
+  --green: #65dc91;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -15%, #244b32, transparent 50%), var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.wrap {
+  width: min(100% - 32px, 960px);
+  margin: auto;
+  padding: 50px 0;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 58px);
+  margin: 16px 0 8px;
+}
+
+.subtitle { color: var(--muted); }
+
+.eyebrow {
+  color: var(--green);
+  background: #183d29;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.server-grid, .feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.server-card, .feature-card {
+  background: #101712;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.server-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.edition { font-weight: bold; }
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: gray;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.online { color: var(--green); }
+.online .dot { background: var(--green); }
+.offline { color: #ff7777; }
+.offline .dot { background: #ff7777; }
+
+.address-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.address {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  margin-bottom: 13px;
+}
+
+button {
+  border: 1px solid #376447;
+  background: #183d29;
+  color: #b9f5cd;
+  padding: 9px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #225637; }
+
+.refresh-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.feature-card h3 { margin-top: 0; }
+
+.recipe {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.slot {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #27352c;
+  border: 1px solid #435447;
+  border-radius: 8px;
+  font-size: 25px;
+}
+
+.feature-text {
+  color: #c7d5cb;
+  font-size: 14px;
+}
+
+.recipe-caption {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.world-list {
+  display: grid;
+  gap: 10px;
+}
+
+.world-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #101712;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.world-name { font-weight: bold; }
+.world-range { color: #e8c879; font-weight: bold; }
+
+footer {
+  text-align: center;
+  color: #738279;
+  font-size: 12px;
+  padding-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .server-grid, .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header>
+  <div class="eyebrow">✦ MINECRAFT SURVIVAL</div>
+  <h1>2027 baekdoo SMP</h1>
+  <p class="subtitle">함께 생존하고 탐험하는 마인크래프트 서버</p>
+</header>
+
+<section class="panel">
+  <h2 class="section-title">서버 접속</h2>
+
+  <div class="server-grid">
+
+    <article class="server-card">
+      <div class="server-head">
+        <span class="edition">☕ Java Edition</span>
+        <span class="status" id="java-status">
+          <i class="dot"></i> 확인 중
+        </span>
+      </div>
+
+      <div class="address-label">서버 주소</div>
+      <div class="address">baekdoo.gamehost.kr</div>
+
+      <button onclick="copyText('baekdoo.gamehost.kr',this)">
+        주소 복사
+      </button>
+    </article>
+
+    <article class="server-card">
+      <div class="server-head">
+        <span class="edition">🟩 Bedrock Edition</span>
+        <span class="status" id="bedrock-status">
+          <i class="dot"></i> 확인 중
+        </span>
+      </div>
+
+      <div class="address-label">서버 주소</div>
+      <div class="address">be-baekdoo.gamehost.kr</div>
+
+      <button onclick="copyText('be-baekdoo.gamehost.kr',this)">
+        주소 복사
+      </button>
+
+      <button onclick="copyText('1045',this)">
+        포트 복사
+      </button>
+
+      <p class="note">포트: 1045</p>
+    </article>
+
+  </div>
+
+  <div class="refresh-row">
+    <span class="note" id="status-note">서버 상태 확인 중</span>
+    <button onclick="checkStatus()">새로고침</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">서버 전용 기능</h2>
+
+  <div class="feature-grid">
+
+    <article class="feature-card">
+      <h3>🪽 겉날개 조합법</h3>
+
+      <div class="recipe">
+        <div class="slot">💎</div>
+        <div class="slot">🪽</div>
+        <div class="slot">💎</div>
+
+        <div class="slot">💎</div>
+        <div class="slot">🪽</div>
+        <div class="slot">💎</div>
+
+        <div class="slot">💎</div>
+        <div class="slot">🔩</div>
+        <div class="slot">💎</div>
+      </div>
+
+      <p class="recipe-caption">
+        다이아몬드 6개 · 팬텀막 2개 · 네더라이트 파편 1개
+      </p>
+
+      <p class="feature-text">
+        위 조합대로 제작대에 배치하면 겉날개를 만들 수 있습니다.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <h3>🧵 겉날개 수리</h3>
+      <div style="font-size:30px">🪽 + 🟫</div>
+
+      <p class="feature-text">
+        겉날개를 가죽으로 수리할 수 있습니다.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">월드 보더</h2>
+
+  <div class="world-list">
+
+    <div class="world-row">
+      <span class="world-name">🌳 오버월드</span>
+      <span class="world-range">-15,000 ~ 15,000</span>
+    </div>
+
+    <div class="world-row">
+      <span class="world-name">🔥 네더</span>
+      <span class="world-range">-10,000 ~ 10,000</span>
+    </div>
+
+    <div class="world-row">
+      <span class="world-name">🐉 엔드</span>
+      <span class="world-range">-30,000 ~ 30,000</span>
+    </div>
+
+  </div>
+
+  <p class="note">각 월드의 X/Z 좌표 기준입니다.</p>
+</section>
+
+<footer>
+  © 2027 baekdoo SMP
+</footer>
+
+</main>
+
+<script>
+async function copyText(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = button.textContent;
+    button.textContent = '복사 완료!';
+    setTimeout(() => button.textContent = old, 1300);
+  } catch {
+    prompt('복사해 주세요:', text);
+  }
+}
+
+function setStatus(id, state, label) {
+  const el = document.getElementById(id);
+  el.className = 'status ' + state;
+  el.innerHTML = '<i class="dot"></i>' + label;
+}
+
+async function checkStatus() {
+  document.getElementById('status-note').textContent = '상태 확인 중...';
+
+  const servers = [
+    {
+      id: 'java-status',
+      url: 'https://api.mcsrvstat.us/3/baekdoo.gamehost.kr'
+    },
+    {
+      id: 'bedrock-status',
+      url: 'https://api.mcsrvstat.us/bedrock/3/be-baekdoo.gamehost.kr:1045'
+    }
+  ];
+
+  await Promise.all(servers.map(async server => {
+    try {
+      const response = await fetch(server.url);
+      const data = await response.json();
+
+      if (data.online) {
+        const players = data.players?.online;
+        setStatus(
+          server.id,
+          'online',
+          '온라인' + (players !== undefined ? ' · ' + players + '명' : '')
+        );
+      } else {
+        setStatus(server.id, 'offline', '오프라인');
+      }
+    } catch {
+      setStatus(server.id, '', '확인 불가');
+    }
+  }));
+
+  document.getElementById('status-note').textContent =
+    '서버 상태 조회 완료 · 1분마다 자동 갱신';
+}
+
+checkStatus();
+setInterval(checkStatus, 60000);
+</script>
+
+</body>
+</html>
