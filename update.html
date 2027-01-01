@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>업데이트 목록 | 백두 SMP</title>
+
+<style>
+:root {
+  --bg:#101010;
+  --card:#1c1c1c;
+  --card2:#242424;
+  --line:#303030;
+  --white:#fff;
+  --muted:#999;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:system-ui,-apple-system,sans-serif;
+  line-height:1.6;
+}
+
+.wrap {
+  width:min(100% - 36px,920px);
+  margin:auto;
+  padding:35px 0 60px;
+}
+
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:45px;
+}
+
+.logo {
+  color:white;
+  font-size:19px;
+  font-weight:800;
+  text-decoration:none;
+  letter-spacing:-.5px;
+}
+
+.nav-links {
+  display:flex;
+  gap:8px;
+}
+
+.nav-links a {
+  color:#aaa;
+  text-decoration:none;
+  padding:9px 15px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:650;
+}
+
+.nav-links a.active {
+  background:white;
+  color:#111;
+}
+
+header { margin-bottom:35px; }
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2px;
+  color:#aaa;
+  font-weight:700;
+}
+
+h1 {
+  font-size:clamp(38px,7vw,58px);
+  letter-spacing:-2px;
+  line-height:1.15;
+  margin:12px 0;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:15px;
+}
+
+.panel {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:23px;
+}
+
+.section-title {
+  font-size:19px;
+  margin:0 0 22px;
+}
+
+.timeline {
+  display:grid;
+  gap:13px;
+}
+
+.update-card {
+  background:var(--card2);
+  border:1px solid #363636;
+  border-radius:14px;
+  padding:19px;
+  display:flex;
+  gap:17px;
+  align-items:flex-start;
+}
+
+.version {
+  background:white;
+  color:#111;
+  font-size:12px;
+  font-weight:850;
+  padding:7px 11px;
+  border-radius:8px;
+  white-space:nowrap;
+}
+
+.update-content {
+  min-width:0;
+  flex:1;
+}
+
+.update-content h3 {
+  margin:2px 0 9px;
+  font-size:16px;
+}
+
+.update-content ul {
+  margin:0;
+  padding-left:19px;
+  color:#bbb;
+  font-size:13px;
+}
+
+.update-content li {
+  padding:3px 0;
+}
+
+.update-label {
+  color:#777;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin-bottom:5px;
+}
+
+footer {
+  text-align:center;
+  color:#666;
+  font-size:11px;
+  padding:25px 0;
+}
+
+/* Mobile navigation */
+@media(max-width:650px) {
+  .wrap {
+    padding-top:25px;
+    padding-bottom:115px;
+  }
+
+  nav { margin-bottom:35px; }
+
+  .nav-links { display:none; }
+
+  .panel { padding:18px; }
+
+  .update-card {
+    padding:15px;
+    gap:12px;
+  }
+
+  .update-content h3 { font-size:15px; }
+
+  .update-content ul { font-size:12px; }
+
+  .mobile-nav {
+    position:fixed;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:1000;
+    padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97);
+    border-top:1px solid #ddd;
+    backdrop-filter:blur(16px);
+  }
+
+  .mobile-nav a {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    text-decoration:none;
+    color:#777;
+    border-radius:12px;
+    padding:7px;
+    font-size:11px;
+    font-weight:650;
+  }
+
+  .mobile-nav a.active {
+    background:#111;
+    color:#fff;
+  }
+
+  .mobile-nav .nav-icon {
+    font-size:20px;
+    line-height:1.3;
+  }
+
+  .mobile-nav small {
+    font-size:9px;
+    letter-spacing:1px;
+    opacity:.65;
+  }
+}
+
+@media(min-width:651px) {
+  .mobile-nav { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<nav>
+  <a class="logo" href="https://baekdoovm.github.io/">
+    BAEKDOO SMP.
+  </a>
+
+  <div class="nav-links">
+    <a href="/">⌂ 홈</a>
+    <a class="active" href="/update.html">업데이트 목록</a>
+  </div>
+</nav>
+
+<header>
+  <div class="eyebrow">SERVER CHANGELOG</div>
+  <h1>업데이트 목록</h1>
+  <p class="subtitle">
+    백두 SMP 서버의 업데이트 및 변경 사항을 확인하세요.
+  </p>
+</header>
+
+<section class="panel">
+
+  <h2 class="section-title">업데이트 기록</h2>
+
+  <div class="timeline">
+
+    <!-- 0.3 -->
+    <article class="update-card">
+      <div class="version">0.3</div>
+
+      <div class="update-content">
+        <div class="update-label">SERVER UPDATE</div>
+        <h3>월드 초기화</h3>
+        <ul>
+          <li>서버 월드를 초기화했습니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 0.2 -->
+    <article class="update-card">
+      <div class="version">0.2</div>
+
+      <div class="update-content">
+        <div class="update-label">SERVER UPDATE</div>
+        <h3>월드 및 게임플레이 변경</h3>
+        <ul>
+          <li>월드 보더를 설정했습니다.</li>
+          <li>달걀을 던졌을 때 일부 몹이 튀어 오르지 않도록 설정했습니다.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 0.1 -->
+    <article class="update-card">
+      <div class="version">0.1</div>
+
+      <div class="update-content">
+        <div class="update-label">SERVER LAUNCH</div>
+        <h3>백두 SMP 서버 오픈</h3>
+        <ul>
+          <li>Paper 26.3으로 서버를 열었습니다.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  © 2027 BAEKDOO SMP
+</footer>
+
+</main>
+
+<!-- 모바일 하단 메뉴 -->
+<div class="mobile-nav">
+  <a href="/">
+    <span class="nav-icon">⌂</span>
+    <span>홈</span>
+    <small>HOME</small>
+  </a>
+
+  <a class="active" href="/update.html">
+    <span class="nav-icon">▤</span>
+    <span>업데이트</span>
+    <small>UPDATES</small>
+  </a>
+</div>
+
+</body>
+</html>
