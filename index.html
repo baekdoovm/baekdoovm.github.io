@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 baekdoo SMP</title>
+<title>백두 SMP 서버</title>
 
 <style>
 :root {
@@ -30,8 +30,28 @@ body {
 .wrap {
   width: min(100% - 32px, 960px);
   margin: auto;
-  padding: 50px 0;
+  padding: 35px 0 50px;
 }
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #b9f5cd;
+  background: #183d29;
+  border: 1px solid #376447;
+  padding: 9px 17px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover { background: #225637; }
 
 header {
   text-align: center;
@@ -205,6 +225,11 @@ footer {
   }
 
   .panel { padding: 18px; }
+
+  .refresh-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 </style>
 </head>
@@ -213,9 +238,15 @@ footer {
 
 <main class="wrap">
 
+<!-- 상단 메뉴 -->
+<nav>
+  <a href="https://baekdoovm.github.io/">⌂ 홈</a>
+  <a href="https://baekdoovm.github.io/update">📋 업데이트 목록</a>
+</nav>
+
 <header>
   <div class="eyebrow">✦ MINECRAFT SURVIVAL</div>
-  <h1>2027 baekdoo SMP</h1>
+  <h1>백두 SMP 서버</h1>
   <p class="subtitle">
     함께 생존하고 탐험하는 마인크래프트 서버
   </p>
@@ -233,7 +264,6 @@ footer {
 
       <div class="server-head">
         <span class="edition">☕ Java Edition</span>
-
         <span class="status" id="java-status">
           <i class="dot"></i> 확인 중
         </span>
@@ -253,6 +283,9 @@ footer {
 
       <div class="server-head">
         <span class="edition">🟩 Bedrock Edition</span>
+        <span class="status" id="bedrock-status">
+          <i class="dot"></i> 확인 중
+        </span>
       </div>
 
       <div class="address-label">서버 주소</div>
@@ -274,7 +307,7 @@ footer {
 
   <div class="refresh-row">
     <span class="note" id="status-note">
-      Java 서버 상태 확인 중
+      서버 상태 확인 중
     </span>
 
     <button onclick="checkStatus()">
@@ -291,7 +324,6 @@ footer {
 
   <div class="feature-grid">
 
-    <!-- 겉날개 조합 -->
     <article class="feature-card">
 
       <h3>🪽 겉날개 조합법</h3>
@@ -320,7 +352,6 @@ footer {
 
     </article>
 
-    <!-- 겉날개 수리 -->
     <article class="feature-card">
 
       <h3>🧵 겉날개 수리</h3>
@@ -347,18 +378,18 @@ footer {
   <div class="world-list">
 
     <div class="world-row">
-      <span class="world-name">🌳 오버월드</span>
-      <span class="world-range">-15,000 ~ 15,000</span>
+      <span class="world-name">오버월드</span>
+      <span class="world-range">-20,000 ~ 20,000</span>
     </div>
 
     <div class="world-row">
-      <span class="world-name">🔥 네더</span>
+      <span class="world-name">네더</span>
       <span class="world-range">-10,000 ~ 10,000</span>
     </div>
 
     <div class="world-row">
-      <span class="world-name">🐉 엔드</span>
-      <span class="world-range">-30,000 ~ 30,000</span>
+      <span class="world-name">엔드</span>
+      <span class="world-range">-40,000 ~ 40,000</span>
     </div>
 
   </div>
@@ -370,7 +401,7 @@ footer {
 </section>
 
 <footer>
-  © 2027 baekdoo SMP
+  © 2027 백두 SMP 서버
 </footer>
 
 </main>
@@ -406,17 +437,16 @@ function setStatus(id, state, label) {
 
 }
 
-// Java 서버 상태 확인
-async function checkStatus() {
-
-  document.getElementById('status-note').textContent =
-    'Java 서버 상태 확인 중...';
+// 서버 상태 개별 조회
+async function checkServer(id, url) {
 
   try {
 
-    const response = await fetch(
-      'https://api.mcsrvstat.us/3/baekdoo.gamehost.kr'
-    );
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('API response error');
+    }
 
     const data = await response.json();
 
@@ -425,7 +455,7 @@ async function checkStatus() {
       const players = data.players?.online;
 
       setStatus(
-        'java-status',
+        id,
         'online',
         '온라인' +
         (players !== undefined ? ' · ' + players + '명' : '')
@@ -433,26 +463,40 @@ async function checkStatus() {
 
     } else {
 
-      setStatus(
-        'java-status',
-        'offline',
-        '오프라인'
-      );
+      setStatus(id, 'offline', '오프라인');
 
     }
 
   } catch {
 
-    setStatus(
-      'java-status',
-      '',
-      '확인 불가'
-    );
+    setStatus(id, '', '확인 불가');
 
   }
 
+}
+
+// Java + Bedrock 상태 확인
+async function checkStatus() {
+
   document.getElementById('status-note').textContent =
-    'Java 서버 상태 조회 완료 · 1분마다 자동 갱신';
+    'Java 및 Bedrock 서버 상태 확인 중...';
+
+  await Promise.all([
+
+    checkServer(
+      'java-status',
+      'https://api.mcsrvstat.us/3/baekdoo.gamehost.kr'
+    ),
+
+    checkServer(
+      'bedrock-status',
+      'https://api.mcsrvstat.us/bedrock/3/be-baekdoo.gamehost.kr:1045'
+    )
+
+  ]);
+
+  document.getElementById('status-note').textContent =
+    '서버 상태 조회 완료 · 1분마다 자동 갱신';
 
 }
 
